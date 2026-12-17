@@ -1,0 +1,23 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify all constructions
+        run: python3 verify_all.py
+      - name: Compile-check C17 proofs
+        run: |
+          cc -std=c17 -O3 -Wall -Wextra proofs/sidon-ramsey-sr8/audit.c -o /tmp/sr8
+          cc -std=c17 -O3 -Wall -Wextra proofs/kendall-p-7-11/exact.c -o /tmp/p711
+          cc -std=c17 -O3 -Wall -Wextra proofs/pg54-four-general-21/audit.c -o /tmp/pg54
+          /tmp/p711 0 1
