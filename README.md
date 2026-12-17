@@ -1,4 +1,4 @@
-# combinatorial-records
+# math
 
 Verified explicit constructions and standalone exhaustive proofs in extremal combinatorics, Ramsey theory, coding theory, and sequence design.
 
