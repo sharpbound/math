@@ -21,3 +21,9 @@ jobs:
           cc -std=c17 -O3 -Wall -Wextra proofs/kendall-p-7-11/exact.c -o /tmp/p711
           cc -std=c17 -O3 -Wall -Wextra proofs/pg54-four-general-21/audit.c -o /tmp/pg54
           /tmp/p711 0 1
+      - name: Compile-check C++17 Torus-40 proofs
+        run: |
+          cd proofs/torus-no3collinear-n40
+          c++ -std=c++17 -O3 -UNDEBUG mitm.cpp -o /tmp/mitm
+          c++ -std=c++17 -O3 -UNDEBUG plane.cpp -o /tmp/plane
+          /tmp/mitm 1

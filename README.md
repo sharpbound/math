@@ -14,6 +14,7 @@ python3 verify_all.py
 
 | Problem | Previous Bounds | Exact Value | Proof Artifact | Primary Reference |
 | --- | --- | --- | --- | --- |
+| Discrete torus no-three-in-line $a(40)$ (OEIS [A400437](https://oeis.org/A400437)) | $a(40) \ge 30$ *(OEIS $\ge 27$, Zenodo `25098600` $\ge 30$)* | **$32$** | [`proofs/torus-no3collinear-n40/`](proofs/torus-no3collinear-n40/) (`mitm.cpp`, `plane.cpp`, `6,523`-orbit manifest; 2 inequivalent 32-point witnesses) | OEIS [`A400437`](https://oeis.org/A400437); Zenodo `25098600` |
 | Sidon–Ramsey $SR(8)$ | $82 \le SR(8) \le 86$ | **$83$** | [`proofs/sidon-ramsey-sr8/`](proofs/sidon-ramsey-sr8/) (`audit.c`, 157 lines, ~133 s) | Roldán-Pensado, Raggi & Garibay, [`arXiv:2611.41715`](https://arxiv.org/abs/2611.41715); Espinosa-García & Pellicer (2025) |
 | Kendall-$\tau$ permutation code $P(7, 11)$ | $8 \le P(7, 11) \le 9$ | **$8$** | [`proofs/kendall-p-7-11/`](proofs/kendall-p-7-11/) (`audit.py` ~14 s; `exact.c` 0.10 s) | Parvaresh, Sobhani, Abdollahi, Bagherian, Jafari & Khatami, *IEEE Trans. Inf. Theory* 71(6), 2025, [`arXiv:2406.06029`](https://arxiv.org/abs/2406.06029) |
 | Four-general sets $M_3(5, 4)$ in $\mathrm{PG}(5, 4)$ *(independent verification + 2nd orbit)* | $21 \le M_3(5, 4) \le 30$ *(prior art: Feulner 2012/2014)* | **$21$** | [`proofs/pg54-four-general-21/`](proofs/pg54-four-general-21/) (`audit.c`, 213 lines, ~18 s; `inequivalent_21.json`) | Priority: Feulner, *DCC* 70(1–2), 2012/2014, Thm. 3, [`10.1007/s10623-012-9700-8`](https://doi.org/10.1007/s10623-012-9700-8). Second $\mathrm{P\Gamma L}(6, 4)$-inequivalent 21-set ($|\mathrm{Aut}_{\mathrm{PGL}}|=9$) refutes [`arXiv:2610.03272v1`](https://arxiv.org/abs/2610.03272v1) §8 |
@@ -24,6 +25,8 @@ python3 verify_all.py
 
 | Problem | Previous | Verified | Delta | Witness (`SHA-256[:12]`) | Reference |
 | --- | ---: | ---: | ---: | --- | --- |
+| Discrete torus no-3-in-line $\mathbb{Z}_{40}^2$ *(free)* | `30` | **`32`** | `+2` | [`torus_no3collinear_n40_free_32.json`](witnesses/torus_no3collinear_n40_free_32.json) (`30a9ccc4e945`) | OEIS [`A400437`](https://oeis.org/A400437) *(exact: `32`)* |
+| Discrete torus no-3-in-line $\mathbb{Z}_{40}^2$ *(structured)* | `30` | **`32`** | `+2` | [`torus_no3collinear_n40_structured_32.json`](witnesses/torus_no3collinear_n40_structured_32.json) (`6ee8ca22a90c`) | OEIS [`A400437`](https://oeis.org/A400437) *(2nd affine orbit)* |
 | Classical Ramsey $R(6, 8)$ | `135` | **`136`** | `+1` | [`ramsey_R_6_8_136.json`](witnesses/ramsey_R_6_8_136.json) (`e8757e694f15`) | Cremer, [`arXiv:2610.12122`](https://arxiv.org/abs/2610.12122) *(CC BY 4.0 adaptation)* |
 | Sidon–Ramsey $SR(8)$ | `82` | **`83`** | `+1` | [`sidon_ramsey_SR8_83.json`](witnesses/sidon_ramsey_SR8_83.json) (`c182f84261ca`) | Roldán-Pensado et al., [`arXiv:2611.41715`](https://arxiv.org/abs/2611.41715) |
 | Van der Waerden $W(13, 3)$ | `2390` | **`2405`** | `+15` | [`vdw_W_13_3_2405.json`](witnesses/vdw_W_13_3_2405.json) (`7d719f55107c`) | Roldán-Pensado et al., [`arXiv:2611.41715`](https://arxiv.org/abs/2611.41715) |
@@ -43,6 +46,9 @@ python3 verify_all.py
 ## Reproducing the Exhaustive Upper-Bound Proofs
 
 ```sh
+# OEIS A400437 a(40) <= 32 (half-board MITM over 6,523 AGL(2,5) orbits)
+cd proofs/torus-no3collinear-n40 && c++ -std=c++17 -O3 -UNDEBUG mitm.cpp -o mitm && ./mitm 1 2 3
+
 # SR(8) <= 83 (~133 s single-threaded)
 cd proofs/sidon-ramsey-sr8 && clang -std=c17 -O3 -march=native audit.c -o audit && ./audit 240
 

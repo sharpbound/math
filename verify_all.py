@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import sys
 import time
 from itertools import combinations
@@ -253,6 +254,44 @@ def check_pg54_21(path: Path) -> str:
     return "PG(5,4) 4-general set = 21 (2nd orbit)"
 
 
+
+def check_torus40_no3(path: Path, expected_inversions: int) -> str:
+    pts = [tuple(p) for p in json.loads(path.read_text(encoding="utf-8"))]
+    assert len(pts) == 32 and len(set(pts)) == 32
+    for x, y in pts:
+        assert 0 <= x < 40 and 0 <= y < 40
+    # Verify via all 2,880 primitive linear forms a*x + b*y == c (mod 40)
+    prim_dirs = []
+    for a in range(40):
+        for b in range(40):
+            if math.gcd(math.gcd(a, b), 40) == 1:
+                prim_dirs.append((a, b))
+    # Deduplicate up to units of Z_40*
+    seen_dirs = set()
+    canon_dirs = []
+    for a, b in prim_dirs:
+        rep = min(((u * a) % 40, (u * b) % 40) for u in range(1, 40) if math.gcd(u, 40) == 1)
+        if rep not in seen_dirs:
+            seen_dirs.add(rep)
+            canon_dirs.append(rep)
+    assert len(canon_dirs) == 72
+    for a, b in canon_dirs:
+        counts: dict[int, int] = {}
+        for x, y in pts:
+            r = (a * x + b * y) % 40
+            counts[r] = counts.get(r, 0) + 1
+            assert counts[r] <= 2, f"3 collinear on ({a},{b})={r}"
+    # Count central inversions (x,y) -> (cx-x, cy-y) mod 40
+    pset = set(pts)
+    invs = sum(
+        1 for cx in range(40) for cy in range(40)
+        if all(((cx - x) % 40, (cy - y) % 40) in pset for x, y in pts)
+    )
+    assert invs == expected_inversions, f"Inversions {invs} != {expected_inversions}"
+    tag = "no central inversion" if invs == 0 else f"{invs} central inversion"
+    return f"A400437 a(40) >= 32 (exact: a(40) = 32; {tag})"
+
+
 def main() -> int:
     t0 = time.perf_counter()
     checks = [
@@ -270,6 +309,8 @@ def main() -> int:
         ("cyclic-cov-12-2",   WITNESSES / "cyclic_covering_12_2_101.json", check_cyclic_covering),
         ("torus-cov-2x6-r2",  WITNESSES / "torus_covering_2x6_r2_96.json", check_torus_covering),
         ("pg54-4gen-21",      PROOFS / "pg54-four-general-21/inequivalent_21.json", check_pg54_21),
+        ("torus40-free",      WITNESSES / "torus_no3collinear_n40_free_32.json", lambda p: check_torus40_no3(p, 0)),
+        ("torus40-struct",    WITNESSES / "torus_no3collinear_n40_structured_32.json", lambda p: check_torus40_no3(p, 1)),
     ]
     print(f"{"PROBLEM":18s}  {"SHA256[:12]":12s}  {"RESULT"}")
     print("-" * 72)
