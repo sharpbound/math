@@ -1,0 +1,6 @@
+{
+  "sequence": "101101001100010010100110100110011111011101100010001010010111001010010100011111010111110001110111110000111111",
+  "source": "Zhang, Shen, Kumar & Pistoia, arXiv:2504.00987v2 Table II, N=109, CC BY 4.0",
+  "url": "https://arxiv.org/abs/2504.00987v2",
+  "notes": "Truncated to length 108 by deleting the first bit (exact 1-bit prefix deletion, strict 1-flip local minimum)."
+}

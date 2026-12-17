@@ -1,0 +1,14 @@
+size=3 rooted=5220 translated=1740 scaled=580 frame=7
+size=4 rooted=39720 translated=9930 scaled=3310 frame=32
+size=5 rooted=42660 translated=8532 scaled=2844 frame=27
+size=6 rooted=2160 translated=360 scaled=120 frame=1
+size=7 rooted=0 translated=0 scaled=0 frame=0
+6 6 pairs=1 free_sum=4 visits 17:15 18:0 19:0 20:0 21:0 22:0
+6 5 pairs=65 free_sum=614 visits 16:780 17:17 18:0 19:0 20:0 21:0 22:0
+6 4 pairs=387 free_sum=10840 visits 15:2322 16:3256 17:41 18:0 19:0 20:0 21:0 22:0
+6 3 pairs=202 free_sum=15328 visits 14:606 15:10554 16:9417 17:172 18:2 19:0 20:0 21:0 22:0
+5 5 pairs=7830 free_sum=204728 visits 15:70470 16:72577 17:1600 18:38 19:3 20:0 21:0 22:0
+5 4 pairs=23186 free_sum=1465249 visits 14:139116 15:1679521 16:823899 17:9330 18:88 19:5 20:0 21:0 22:0
+5 3 pairs=8027 free_sum=1095646 visits 13:24081 14:901045 15:4753639 16:2180504 17:14432 18:111 19:0 20:0 21:0 22:0
+4 4 pairs=47697 free_sum=5924220 visits 13:286182 14:9213453 15:35193310 16:9146629 17:49660 18:293 19:21 20:0 21:0 22:0
+Exhausted all cases, zero completions.
