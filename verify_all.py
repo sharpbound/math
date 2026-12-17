@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency verifier for all constructions in combinatorial-records."""
+"""Zero-dependency verifier for all constructions in sharpbound/math."""
 
 from __future__ import annotations
 
